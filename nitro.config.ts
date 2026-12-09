@@ -1,3 +1,4 @@
+import process from 'node:process'
 import { defineConfig } from 'nitro'
 
 export default defineConfig({
@@ -5,9 +6,10 @@ export default defineConfig({
   experimental: {
     tasks: true,
   },
-  scheduledTasks: {
-    '30 */2 * * *': ['attendance'],
-  },
+  // GitHub Actions invokes the task itself.
+  scheduledTasks: process.env.GITHUB_ACTIONS === 'true'
+    ? {}
+    : { '30 */2 * * *': ['attendance'] },
   runtimeConfig: {
     tokens: '',
     notificationUrls: '',

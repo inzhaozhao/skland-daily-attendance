@@ -66,7 +66,7 @@
 
 4. **执行签到**
 
-   GitHub Actions 会在每天 16:00 (UTC) 自动执行签到任务。你也可以手动触发：
+   GitHub Actions 会在北京时间每天 04:27（UTC 20:27）触发签到任务。你也可以手动触发：
 
    - 进入 `Actions` 标签页
    - 选择 `attendance` 工作流
@@ -76,7 +76,7 @@
 #### 工作流说明
 
 - **attendance** (`.github/workflows/schedule.yml`)
-  - 自动签到工作流，每天 16:00 (UTC) 定时执行
+  - 自动签到工作流，每天北京时间 04:27（UTC 20:27）定时触发
   - 支持手动触发和通过 `workflow_call` 被其他工作流调用
   - 定时执行时会自动调用 `liskin/gh-workflow-keepalive@v1` 防止仓库长期无活动导致 GitHub Actions 被自动停用
 
@@ -295,7 +295,7 @@ DISABLE_KV=true
 
 #### 重试次数
 
-可以通过环境变量 `SKLAND_MAX_RETRIES` 设置签到失败时的最大重试次数，默认为 3 次。
+角色签到请求抛出错误后会等待 60 秒再试，默认最多重试 3 次。GitHub Actions 可通过仓库 Secret `MAX_RETRIES` 设置次数，其他部署方式可设置环境变量 `SKLAND_MAX_RETRIES`。
 
 ```bash
 SKLAND_MAX_RETRIES=5

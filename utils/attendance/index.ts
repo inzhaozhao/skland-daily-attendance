@@ -63,6 +63,7 @@ export async function attendCharacter(
   try {
     return retry(() => attendance(client, character, appName), {
       retries: maxRetries,
+      delay: 60_000,
       onRetry: onRetry ? retriesLeft => onRetry(retriesLeft) : undefined,
     })
   }
